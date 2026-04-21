@@ -1237,3 +1237,14 @@ html {
         flex-direction: row;
     }
 }
+
+.site-footer-minimal {
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 24px 1rem;
+    text-align: center;
+}
+
+.footer-copy {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.35);
+}
