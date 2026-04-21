@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <nav id="navbar-container"></nav>
+    
+    <main class="container mx-auto px-4 py-12">
+        <section class="mb-12">
+            <h1 class="text-4xl font-bold text-secondary-color mb-4">My Projects</h1>
+            <p class="text-gray-600 text-lg mb-8">
+                Here are some of the projects I've worked on. Each represents my passion for clean code and user experience.
+            </p>
+        </section>
+        
+        <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Projects will be loaded here dynamically -->
+        </section>
+    </main>
+    
+    <footer id="footer-container"></footer>
+    
+    <script src="../js/utils.js"></script>
+    <script src="../js/animations.js"></script>
+    <script>
+        // Load navbar and footer
+        async function loadNavbar() {
+            try {
+                const response = await fetch('../components/navbar.html');
+                const navbarHTML = await response.text();
+                document.getElementById('navbar-container').innerHTML = navbarHTML;
+            } catch (error) {
+                console.error('Error loading navbar:', error);
+            }
+        }
+
+        async function loadFooter() {
+            try {
+                const response = await fetch('../components/footer.html');
+                const footerHTML = await response.text();
+                document.getElementById('footer-container').innerHTML = footerHTML;
+            } catch (error) {
+                console.error('Error loading footer:', error);
+            }
+        }
+
+        async function loadProjects() {
+            try {
+                const response = await fetch('../data/projects.json');
+                const projects = await response.json();
+                
+                const projectsGrid = document.getElementById('projects-grid');
+                const projectsHTML = projects.map(project => `
+                    <div class="project-card bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition duration-300 transform hover:-translate-y-2 fade-in" data-animate>
+                        <div class="h-48 bg-gray-200">
+                            <img src="../${project.image}" alt="${project.title}" class="w-full h-full object-cover hover:scale-110 transition duration-300">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">${project.title}</h3>
+                            <p class="text-gray-600 text-sm mb-4">${project.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${project.tech.map(tech => `<span class="bg-blue-500 text-white text-xs px-3 py-1 rounded-full">${tech}</span>`).join('')}
+                            </div>
+                            <a href="${project.link}" target="_blank" class="inline-block bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition">
+                                View Project →
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+                projectsGrid.innerHTML = projectsHTML;
+            } catch (error) {
+                console.error('Error loading projects:', error);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNavbar();
+            loadFooter();
+            loadProjects();
+        });
+    </script>
+</body>
+</html>

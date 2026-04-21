@@ -1,0 +1,29 @@
+[
+    {
+        "id": 1,
+        "title": "Project One",
+        "description": "A brief description of your first project. Highlight the key features and technologies used.",
+        "tech": ["HTML", "CSS", "JavaScript"],
+        "link": "https://github.com/yourusername/project-one",
+        "image": "assets/images/project-1.jpg",
+        "featured": true
+    },
+    {
+        "id": 2,
+        "title": "Project Two",
+        "description": "Description of your second project with focus on the problem it solved.",
+        "tech": ["React", "Node.js", "MongoDB"],
+        "link": "https://github.com/yourusername/project-two",
+        "image": "assets/images/project-2.jpg",
+        "featured": true
+    },
+    {
+        "id": 3,
+        "title": "Project Three",
+        "description": "Another interesting project that demonstrates your skills and expertise.",
+        "tech": ["Vue.js", "Express", "PostgreSQL"],
+        "link": "https://github.com/yourusername/project-three",
+        "image": "assets/images/project-3.jpg",
+        "featured": false
+    }
+]
